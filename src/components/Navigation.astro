@@ -11,6 +11,7 @@ const navItems = [
   { label: en ? 'AI for business' : 'IA para negocios', href: '#ia-negocios' },
   { label: en ? 'Projects' : 'Proyectos', href: '#proyectos' },
   { label: en ? 'Experience' : 'Experiencia', href: '#experiencia' },
+  { label: 'Stack', href: '#stack' },
   { label: en ? 'Contact' : 'Contacto', href: '#contacto' },
 ];
 
@@ -38,7 +39,7 @@ const currentLang = en ? 'en' : 'es';
           </span>
         </a>
 
-        <div class="hidden md:flex items-center gap-1">
+        <div class="hidden lg:flex items-center gap-1">
           {navItems.map((item) => (
             <a
               href={item.href}
@@ -80,7 +81,7 @@ const currentLang = en ? 'en' : 'es';
           <button
             id="mobile-menu-btn"
             type="button"
-            class="md:hidden grid place-items-center w-10 h-10 rounded-xl border border-line text-ink cursor-pointer"
+            class="lg:hidden grid place-items-center w-10 h-10 rounded-xl border border-line text-ink cursor-pointer"
             aria-label={t.openMenu}
             data-open-label={t.openMenu}
             data-close-label={t.closeMenu}
@@ -92,7 +93,7 @@ const currentLang = en ? 'en' : 'es';
         </div>
       </div>
 
-      <div id="mobile-menu" class="hidden md:hidden pb-4 pt-1 border-t border-line">
+      <div id="mobile-menu" class="hidden lg:hidden pb-4 pt-1 border-t border-line">
         {navItems.map((item) => (
           <a
             href={item.href}
@@ -143,5 +144,5 @@ const currentLang = en ? 'en' : 'es';
     { rootMargin: '-45% 0px -50% 0px' }
   );
 
-  document.querySelectorAll('#sobre-mi, #ia-negocios, #proyectos, #experiencia, #contacto').forEach((s) => sectionObserver.observe(s));
+  document.querySelectorAll('#sobre-mi, #ia-negocios, #proyectos, #experiencia, #stack, #contacto').forEach((s) => sectionObserver.observe(s));
 </script>

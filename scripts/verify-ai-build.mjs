@@ -17,7 +17,14 @@ for (const { route, locale, headline, service } of pages) {
     assert.ok(html.includes(service), `Missing ${locale} service description`);
     assert.match(html, /href="https:\/\/wa\.me\/[0-9]+\?text=/, 'WhatsApp CTA must be available');
     assert.match(html, /href="#contacto"/, 'fallback contact CTA must exist');
-    assert.doesNotMatch(html, /id="(?:tech-stack|stack)"|href="#(?:tech-stack|stack)"/i,
-      'Hidden technology-stack section must not be linked or rendered');
+    const sections = [...html.matchAll(/<section\b[^>]*\bid="([^"]+)"[^>]*>/g)].map((match) => match[1]);
+    const quick = locale === 'en' ? 'quick-answers' : 'respuestas-rapidas';
+    const quickIndex = sections.indexOf(quick);
+    assert.ok(quickIndex >= 0, 'Quick answers must be rendered');
+    assert.deepEqual(sections.slice(quickIndex, quickIndex + 3), [quick, 'stack', 'contacto'],
+      'Stack must be between quick answers and contact');
+    assert.equal(sections.filter((id) => id === 'stack').length, 1, 'Stack must be rendered once');
+    assert.ok(sections.indexOf('ia-negocios') < quickIndex, 'AI section must remain before quick answers');
+    assert.match(html, /href="#stack"/, 'Navigation must reach restored Stack');
   });
 }
