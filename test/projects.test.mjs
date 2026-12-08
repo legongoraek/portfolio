@@ -17,7 +17,7 @@ const expectedProjects = [
   },
   {
     title: 'Portfolio Assistant',
-    link: 'https://portafolio-astro-smoky.vercel.app/',
+    link: 'https://portfolio-assistant-six.vercel.app/api/widget',
   },
   {
     title: 'Dashboard Crypto - Dinametra',

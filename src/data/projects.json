@@ -143,7 +143,7 @@
     "description": "Asistente conversacional compartido que responde preguntas sobre experiencia profesional, proyectos y habilidades desde un backend serverless, integrado y probado en portafolios Astro y GitHub Pages como legongoraek.github.io.",
     "technologies": ["TypeScript", "Vercel Functions", "Anthropic Claude", "OpenAI", "Gemini"],
     "impact": ["API reutilizable para múltiples sitios", "Selección de proveedor LLM por configuración", "Rate limiting y CORS"],
-    "link": "https://portafolio-astro-smoky.vercel.app/",
+    "link": "https://portfolio-assistant-six.vercel.app/api/widget",
     "category": "AI / Backend",
     "icon": "mdi:robot-outline"
   },
