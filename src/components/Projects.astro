@@ -1,9 +1,20 @@
 ---
 
 import { Icon } from 'astro-icon/components';
+import { cases, casePath } from '../data/cases';
 import SectionHeader from './SectionHeader.astro';
 
 const projects = [
+  {
+    title: "PONIA",
+    description: "Consultoría de IA para negocios en México con un cotizador que prepara un resumen del proyecto en el navegador.",
+    technologies: ["HTML", "CSS", "JavaScript"],
+    impact: ["Diagnóstico de procesos", "Cotización interactiva", "Resumen de la solicitud"],
+    link: "https://ponia-omega.vercel.app/",
+    category: "Frontend",
+    icon: "mdi:calculator",
+    en: {"description": "AI consulting for businesses in Mexico with a browser-based estimator that summarizes the project.", "impact": ["Process assessment", "Interactive estimate", "Project summary"]}
+  },
   {
     title: "Fidelyt – Plataforma de Fidelización",
     description: "Plataforma completa de fidelización para negocios con backend escalable, aplicaciones web y apps móviles.",
@@ -163,7 +174,7 @@ const projects = [
     description: "Asistente conversacional compartido que responde preguntas sobre experiencia profesional, proyectos y habilidades desde un backend serverless, integrado y probado en portafolios Astro y GitHub Pages como legongoraek.github.io.",
     technologies: ["TypeScript", "Vercel Functions", "Anthropic Claude", "OpenAI", "Gemini"],
     impact: ["API reutilizable para múltiples sitios", "Selección de proveedor LLM por configuración", "Rate limiting y CORS"],
-    link: "https://portfolio-assistant-six.vercel.app/api/widget",
+    link: "https://portfolio-assistant-six.vercel.app/",
     en: {"description": "Shared conversational assistant that answers questions about professional experience, projects and skills from a serverless backend, integrated and tested in Astro and GitHub Pages portfolios such as legongoraek.github.io.", "impact": ["Reusable API for multiple sites", "LLM provider selected by configuration", "Rate limiting and CORS"]},
     category: "AI / Backend",
     icon: "mdi:robot-outline"
@@ -211,6 +222,7 @@ const projects = [
   },
   {
     title: "LicitaBot",
+    link: "https://licitabot-kohl.vercel.app/",
     description: "Plataforma de monitoreo de licitaciones públicas que recopila anuncios vigentes de ComprasMX, los clasifica por sector y presenta los resultados en un catálogo web.",
     technologies: ["Next.js", "TypeScript", "Playwright", "PostgreSQL", "Prisma", "Supabase"],
     impact: ["Captura programada de convocatorias y documentos", "Clasificación por vertical y enriquecimiento documental", "Alertas de cambios y catálogo web consultable"],
@@ -233,7 +245,6 @@ const projects = [
     description: "Dashboard privado para dar seguimiento a postulaciones laborales, etapas y seguimientos pendientes, con analíticas y exportación CSV.",
     technologies: ["Next.js", "Auth.js", "Neon Postgres", "Recharts"],
     impact: ["Pipeline de postulaciones y recordatorios", "Analíticas de respuesta y postulaciones mensuales", "Exportación CSV autenticada"],
-    link: "https://find-my-job-delta.vercel.app",
     en: {"title": "FindMyJob", "description": "Private job search dashboard to track applications, stages and follow-ups, with analytics and CSV export.", "impact": ["Application pipeline and follow-up tracking", "Response and monthly application analytics", "Authenticated CSV exports"]},
     category: "Full Stack",
     icon: "mdi:briefcase-search-outline"
@@ -298,6 +309,11 @@ const hostOf = (url: string) => new URL(url).hostname.replace(/^www\./, '');
             ))}
           </ul>
 
+          {cases.filter(item => item.key === projects[index].title).map(item => (
+            <a href={casePath(item.slug, isEn)} class="relative z-10 mb-4 self-start font-semibold text-accent hover:underline">
+              {isEn ? 'How it works' : 'Cómo funciona'} · {item.name} →
+            </a>
+          ))}
           {project.link && (
             <a
               href={project.link}

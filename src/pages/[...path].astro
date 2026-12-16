@@ -1,0 +1,47 @@
+---
+import Layout from '../layouts/Layout.astro';
+import projects from '../data/projects.json';
+import { cases, casePath } from '../data/cases';
+
+export function getStaticPaths() {
+  return cases.flatMap(item => [false, true].map(en => ({
+    params: { path: casePath(item.slug, en).slice(1, -1) },
+    props: { item, en },
+  })));
+}
+
+const { item, en } = Astro.props;
+const project = projects.find(p => p.title === item.key)!;
+const [headline, question, description, example] = en ? item.en : item.es;
+const home = en ? '/en/' : '/';
+const alternate = casePath(item.slug, !en);
+const entity = {
+  '@type': item.website ? 'WebSite' : 'SoftwareApplication',
+  name: item.name,
+  url: project.link,
+  description,
+  ...(item.website ? {} : { operatingSystem: 'Web' }),
+};
+---
+<Layout title={`${item.name} | ${headline} · Luis Enrique Góngora Ek`} description={description}
+  showChrome={false} entity={entity} alternate={alternate}>
+  <article class="mx-auto max-w-3xl px-6 py-12 md:py-20">
+    <nav class="flex justify-between gap-4 text-accent font-semibold">
+      <a href={home + '#proyectos'}>← {en ? 'All projects' : 'Todos los proyectos'}</a>
+      <a href={alternate} hreflang={en ? 'es' : 'en'}>{en ? 'Español' : 'English'}</a>
+    </nav>
+    <p class="mt-16 font-mono text-accent">{item.name}</p>
+    <h1 class="mt-3 text-4xl md:text-5xl font-bold tracking-tight">{headline}</h1>
+    <p class="mt-5 text-muted"><a href={home}>Luis Enrique Góngora Ek</a> · {project.category}</p>
+    <h2 class="mt-12 text-2xl font-semibold">{question}</h2>
+    <p class="mt-4 text-lg leading-relaxed">{description}</p>
+    <p class="mt-4 text-lg leading-relaxed">{example}</p>
+    <ul class="my-8 flex flex-wrap gap-2">
+      {project.technologies.map(tech => <li class="rounded-md bg-surface-2 px-3 py-1 font-mono text-sm">{tech}</li>)}
+    </ul>
+    <footer class="flex flex-wrap gap-6 border-t border-line pt-6 font-semibold text-accent">
+      {project.link && <a href={project.link}>{en ? 'Visit' : 'Visitar'} {item.name} ↗</a>}
+      <a href={home + '#contacto'}>{en ? 'Contact Luis' : 'Contactar a Luis'}</a>
+    </footer>
+  </article>
+</Layout>
