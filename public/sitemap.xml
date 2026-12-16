@@ -3,7 +3,7 @@
         xmlns:xhtml="http://www.w3.org/1999/xhtml">
   <url>
     <loc>https://legongoraek.me/</loc>
-    <lastmod>2026-11-08</lastmod>
+    <lastmod>2026-12-16</lastmod>
     <changefreq>monthly</changefreq>
     <priority>1.0</priority>
     <xhtml:link rel="alternate" hreflang="es" href="https://legongoraek.me/" />
@@ -12,11 +12,83 @@
   </url>
   <url>
     <loc>https://legongoraek.me/en/</loc>
-    <lastmod>2026-11-08</lastmod>
+    <lastmod>2026-12-16</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.9</priority>
     <xhtml:link rel="alternate" hreflang="es" href="https://legongoraek.me/" />
     <xhtml:link rel="alternate" hreflang="en" href="https://legongoraek.me/en/" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://legongoraek.me/" />
+  </url>
+  <url>
+    <loc>https://legongoraek.me/proyectos/ponia/</loc>
+    <xhtml:link rel="alternate" hreflang="es" href="https://legongoraek.me/proyectos/ponia/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://legongoraek.me/en/projects/ponia/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://legongoraek.me/proyectos/ponia/" />
+  </url>
+  <url>
+    <loc>https://legongoraek.me/en/projects/ponia/</loc>
+    <xhtml:link rel="alternate" hreflang="es" href="https://legongoraek.me/proyectos/ponia/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://legongoraek.me/en/projects/ponia/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://legongoraek.me/proyectos/ponia/" />
+  </url>
+  <url>
+    <loc>https://legongoraek.me/proyectos/licitabot/</loc>
+    <xhtml:link rel="alternate" hreflang="es" href="https://legongoraek.me/proyectos/licitabot/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://legongoraek.me/en/projects/licitabot/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://legongoraek.me/proyectos/licitabot/" />
+  </url>
+  <url>
+    <loc>https://legongoraek.me/en/projects/licitabot/</loc>
+    <xhtml:link rel="alternate" hreflang="es" href="https://legongoraek.me/proyectos/licitabot/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://legongoraek.me/en/projects/licitabot/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://legongoraek.me/proyectos/licitabot/" />
+  </url>
+  <url>
+    <loc>https://legongoraek.me/proyectos/probike/</loc>
+    <xhtml:link rel="alternate" hreflang="es" href="https://legongoraek.me/proyectos/probike/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://legongoraek.me/en/projects/probike/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://legongoraek.me/proyectos/probike/" />
+  </url>
+  <url>
+    <loc>https://legongoraek.me/en/projects/probike/</loc>
+    <xhtml:link rel="alternate" hreflang="es" href="https://legongoraek.me/proyectos/probike/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://legongoraek.me/en/projects/probike/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://legongoraek.me/proyectos/probike/" />
+  </url>
+  <url>
+    <loc>https://legongoraek.me/proyectos/query-converter-ai/</loc>
+    <xhtml:link rel="alternate" hreflang="es" href="https://legongoraek.me/proyectos/query-converter-ai/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://legongoraek.me/en/projects/query-converter-ai/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://legongoraek.me/proyectos/query-converter-ai/" />
+  </url>
+  <url>
+    <loc>https://legongoraek.me/en/projects/query-converter-ai/</loc>
+    <xhtml:link rel="alternate" hreflang="es" href="https://legongoraek.me/proyectos/query-converter-ai/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://legongoraek.me/en/projects/query-converter-ai/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://legongoraek.me/proyectos/query-converter-ai/" />
+  </url>
+  <url>
+    <loc>https://legongoraek.me/proyectos/portfolio-assistant/</loc>
+    <xhtml:link rel="alternate" hreflang="es" href="https://legongoraek.me/proyectos/portfolio-assistant/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://legongoraek.me/en/projects/portfolio-assistant/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://legongoraek.me/proyectos/portfolio-assistant/" />
+  </url>
+  <url>
+    <loc>https://legongoraek.me/en/projects/portfolio-assistant/</loc>
+    <xhtml:link rel="alternate" hreflang="es" href="https://legongoraek.me/proyectos/portfolio-assistant/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://legongoraek.me/en/projects/portfolio-assistant/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://legongoraek.me/proyectos/portfolio-assistant/" />
+  </url>
+  <url>
+    <loc>https://legongoraek.me/proyectos/findmyjob/</loc>
+    <xhtml:link rel="alternate" hreflang="es" href="https://legongoraek.me/proyectos/findmyjob/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://legongoraek.me/en/projects/findmyjob/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://legongoraek.me/proyectos/findmyjob/" />
+  </url>
+  <url>
+    <loc>https://legongoraek.me/en/projects/findmyjob/</loc>
+    <xhtml:link rel="alternate" hreflang="es" href="https://legongoraek.me/proyectos/findmyjob/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://legongoraek.me/en/projects/findmyjob/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://legongoraek.me/proyectos/findmyjob/" />
   </url>
 </urlset>

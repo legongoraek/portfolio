@@ -11,6 +11,8 @@ interface Props {
   canonical?: string;
   noindex?: boolean;
   showChrome?: boolean;
+  entity?: Record<string, unknown>;
+  alternate?: string;
 }
 
 const en = Astro.currentLocale === 'en';
@@ -43,15 +45,17 @@ const {
   canonical,
   noindex = false,
   showChrome = true,
+  entity, alternate,
 } = Astro.props;
 
 const site = Astro.site ?? new URL('https://legongoraek.me');
 const canonicalURL = canonical ? new URL(canonical, site) : new URL(Astro.url.pathname, site);
-const altURLs = { es: new URL('/', site).href, en: new URL('/en/', site).href };
+const otherURL = new URL(alternate ?? (en ? '/' : '/en/'), site).href;
+const altURLs = en ? { es: otherURL, en: canonicalURL.href } : { es: canonicalURL.href, en: otherURL };
 const imageURL = new URL(image, site);
 const personId = new URL('/#person', site).href;
 const websiteId = new URL('/#website', site).href;
-const profilePageId = new URL('#profile', canonicalURL).href;
+const profilePageId = new URL(entity ? '#page' : '#profile', canonicalURL).href;
 
 const structuredData = {
   '@context': 'https://schema.org',
@@ -64,7 +68,8 @@ const structuredData = {
       url: new URL('/', site).href,
       image: imageURL.href,
       jobTitle: 'Software Engineer & Full Stack Developer',
-      description,
+      description: t.description,
+      homeLocation: { '@type': 'City', name: 'Mérida, Yucatán, México' },
       sameAs: [
         'https://github.com/legongoraek',
         'https://www.linkedin.com/in/luisenriquegongoraek',
@@ -79,6 +84,7 @@ const structuredData = {
         'APIs',
         'Mobile Development',
         'Process Automation',
+        'AI Integration',
       ],
       knowsLanguage: ['es-MX', 'en'],
     },
@@ -87,19 +93,20 @@ const structuredData = {
       '@id': websiteId,
       url: new URL('/', site).href,
       name: t.siteName,
-      description,
+      description: t.description,
       inLanguage: t.htmlLang,
       publisher: { '@id': personId },
     },
     {
-      '@type': 'ProfilePage',
+      '@type': entity ? 'WebPage' : 'ProfilePage',
       '@id': profilePageId,
       url: canonicalURL.href,
       name: title,
       description,
       inLanguage: t.htmlLang,
       isPartOf: { '@id': websiteId },
-      mainEntity: { '@id': personId },
+      author: { '@id': personId },
+      mainEntity: entity ? { ...entity, creator: { '@id': personId } } : { '@id': personId },
     },
   ],
 };
@@ -175,7 +182,7 @@ const structuredData = {
 
     {/* Solo en la raíz: manda a /en/ a quien eligió inglés, o en su primera visita si su
         navegador no pide español. Los bots se quedan, para que indexen las dos versiones. */}
-    {!en && (
+    {!en && !entity && (
       <script is:inline>
         (function () {
           var saved = null;

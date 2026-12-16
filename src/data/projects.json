@@ -1,5 +1,14 @@
 [
   {
+    "title": "PONIA",
+    "description": "Consultoría de IA para negocios en México con un cotizador que prepara un resumen del proyecto en el navegador.",
+    "technologies": ["HTML", "CSS", "JavaScript"],
+    "impact": ["Diagnóstico de procesos", "Cotización interactiva", "Resumen de la solicitud"],
+    "link": "https://ponia-omega.vercel.app/",
+    "category": "Frontend",
+    "icon": "mdi:calculator"
+  },
+  {
     "title": "Fidelyt – Plataforma de Fidelización",
     "description": "Plataforma completa de fidelización para negocios con backend escalable, aplicaciones web y apps móviles.",
     "technologies": ["Django", "PostgreSQL", "React", "React Native"],
@@ -143,7 +152,7 @@
     "description": "Asistente conversacional compartido que responde preguntas sobre experiencia profesional, proyectos y habilidades desde un backend serverless, integrado y probado en portafolios Astro y GitHub Pages como legongoraek.github.io.",
     "technologies": ["TypeScript", "Vercel Functions", "Anthropic Claude", "OpenAI", "Gemini"],
     "impact": ["API reutilizable para múltiples sitios", "Selección de proveedor LLM por configuración", "Rate limiting y CORS"],
-    "link": "https://portfolio-assistant-six.vercel.app/api/widget",
+    "link": "https://portfolio-assistant-six.vercel.app/",
     "category": "AI / Backend",
     "icon": "mdi:robot-outline"
   },
@@ -186,6 +195,7 @@
   },
   {
     "title": "LicitaBot",
+    "link": "https://licitabot-kohl.vercel.app/",
     "description": "Plataforma de monitoreo de licitaciones públicas que recopila anuncios vigentes de ComprasMX, los clasifica por sector y presenta los resultados en un catálogo web.",
     "technologies": ["Next.js", "TypeScript", "Playwright", "PostgreSQL", "Prisma", "Supabase"],
     "impact": ["Captura programada de convocatorias y documentos", "Clasificación por vertical y enriquecimiento documental", "Alertas de cambios y catálogo web consultable"],
@@ -206,7 +216,6 @@
     "description": "Dashboard privado para dar seguimiento a postulaciones laborales, etapas y seguimientos pendientes, con analíticas y exportación CSV.",
     "technologies": ["Next.js", "Auth.js", "Neon Postgres", "Recharts"],
     "impact": ["Pipeline de postulaciones y recordatorios", "Analíticas de respuesta y postulaciones mensuales", "Exportación CSV autenticada"],
-    "link": "https://find-my-job-delta.vercel.app",
     "category": "Full Stack",
     "icon": "mdi:briefcase-search-outline"
   }

@@ -42,7 +42,7 @@ test('project cards keep public repository data without displaying repository li
 
   const findMyJob = blocks.find((block) => block.includes('title: "FindMyJob"'));
   const mapUniversity = blocks.find((block) => block.includes('title: "MapUniversity"'));
-  assert.match(findMyJob, /link: "https:\/\/find-my-job-delta\.vercel\.app"/);
+  assert.doesNotMatch(findMyJob, /find-my-job-delta/);
   assert.match(mapUniversity, /link: "https:\/\/mapuniversity\.vercel\.app\//);
 
   const publicRepositories = new Map([
