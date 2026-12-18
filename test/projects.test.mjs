@@ -21,7 +21,7 @@ const expectedProjects = [
   },
   {
     title: 'Dashboard Crypto - Dinametra',
-    link: 'https://dinametra-dashboard.netlify.app/',
+    link: 'https://dinametra-crypto-dashboard.vercel.app/',
   },
   {
     title: 'Medular AI – Plataforma Clínica / EHR',
