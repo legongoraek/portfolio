@@ -67,7 +67,7 @@
     "description": "Sitio web corporativo para clínica médica con diseño moderno y optimización SEO.",
     "technologies": ["React", "Next.js", "Tailwind CSS"],
     "impact": ["SEO optimizado", "Diseño moderno", "Performance excelente"],
-    "link": "https://medicar-react.netlify.app/",
+    "link": "https://medicar-react.pages.dev/",
     "category": "Frontend",
     "icon": "mdi:stethoscope"
   },
