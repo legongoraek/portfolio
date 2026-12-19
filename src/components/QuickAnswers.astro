@@ -39,6 +39,18 @@ const questions = isEn
         answer: 'La sección de proyectos enlaza las demostraciones y repositorios disponibles. La sección de contacto muestra sus medios profesionales.',
       },
     ];
+
+// Same list as the visible answers, so the FAQPage JSON-LD always matches the page text.
+const faqJsonLd = JSON.stringify({
+  '@context': 'https://schema.org',
+  '@type': 'FAQPage',
+  inLanguage: isEn ? 'en' : 'es-MX',
+  mainEntity: questions.map(({ question, answer }) => ({
+    '@type': 'Question',
+    name: question,
+    acceptedAnswer: { '@type': 'Answer', text: answer },
+  })),
+}).replace(/</g, '\\u003c');
 ---
 
 <section id={isEn ? 'quick-answers' : 'respuestas-rapidas'} class="section">
@@ -57,4 +69,5 @@ const questions = isEn
       ))}
     </div>
   </div>
+  <script type="application/ld+json" set:html={faqJsonLd} />
 </section>
