@@ -41,3 +41,18 @@ test('bilingual case studies offer canonical citations and Spanish project resou
     }
   }
 });
+
+test('both resource directories match the downloadable links and include all four cases', () => {
+  for (const dir of ['recursos', 'en/resources']) {
+    const root = new URL('../dist/' + dir + '/', import.meta.url);
+    const html = readFileSync(new URL('index.html', root), 'utf8');
+    const links = readFileSync(new URL('links.md', root), 'utf8');
+    const urls = [...links.matchAll(/\]\((https:[^)]+)\)/g)].map(m => m[1]);
+    assert.equal(new Set(urls).size, 4);
+    for (const url of urls) assert.ok(html.includes('href="' + url + '"'));
+    assert.ok(html.includes('href="https://legongoraek.me/' + dir + '/"'));
+    for (const slug of ['probike','ponia','licitabot','query-converter-ai']) {
+      assert.ok(html.includes('id="' + slug + '"'));
+    }
+  }
+});

@@ -65,6 +65,11 @@ const entity = {
               href={new URL(path, project.link).href}>{en ? english : es} ↗</a></li>
           ))}
         </ul>
+        <p class="mb-4">
+          <a class="text-accent underline" href={(en ? '/en/resources/#' : '/recursos/#') + item.slug}>
+            {en ? 'Find the reusable resource' : 'Consultar el recurso y los enlaces'}
+          </a>
+        </p>
         <details>
           <summary class="cursor-pointer font-semibold">{en ? 'Cite this case study' : 'Citar este caso'}</summary>
           <p class="my-3 break-words" id="citation">{citation}</p>

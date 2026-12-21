@@ -1,0 +1,64 @@
+---
+import Layout from '../layouts/Layout.astro';
+import { casePath } from '../data/cases';
+const { en } = Astro.props;
+const path = en ? '/en/resources/' : '/recursos/';
+const title = en ? 'Practical tools for teams and developers' : 'Herramientas para negocios y desarrollo de software';
+const description = en ? 'Compare two workflows, estimate tire costs, check tender units and test SQL migration with reusable examples by Luis Enrique Góngora Ek.' : 'Calculadoras de automatización y ciclismo, una plantilla para licitaciones y ejemplos SQL reutilizables de Luis Enrique Góngora Ek.';
+const items = [
+  {
+    name: 'PONIA', slug: 'ponia', url: 'https://ponia-omega.vercel.app/que-automatizar', lang: 'es',
+    es: ['¿Qué tarea conviene automatizar?', 'Compara dos procesos y descuenta el tiempo de revisión y mantenimiento. Prueba con solicitudes ficticias.'],
+    en: ['Which task should you automate?', 'Compare two workflows using the hours left after manual review and monthly maintenance.'],
+  },
+  {
+    name: 'LicitaBot', slug: 'licitabot', url: 'https://licitabot-kohl.vercel.app/guia/comparar-partidas', lang: 'es',
+    es: ['¿Cuántas cajas cubren una partida?', 'Calcula el excedente y usa la plantilla CSV para contrastar unidades con el anexo de una licitación mexicana.'],
+    en: ['How many boxes cover a tender line?', 'Calculate surplus units and download a CSV template for checking a Mexican tender against its source document.'],
+  },
+  {
+    name: 'ProBike Mérida', slug: 'probike', url: 'https://probike.vercel.app/comparar-llantas/', lang: 'es',
+    es: ['¿Qué presupuesto de llantas cuesta menos?', 'Compara dos talleres de Mérida por el total instalado. El ejemplo muestra por qué una pieza más cara puede reducir el costo final.'],
+    en: ['Which bicycle tire quote costs less?', 'Compare two quotes in Mexican pesos and include installation and supplies for the pair.'],
+  },
+  {
+    name: 'Query Converter AI', slug: 'query-converter-ai', url: 'https://query-converter-ai.vercel.app/en/sql-server-top-to-postgresql-limit/', lang: 'en',
+    es: ['¿Cómo migrar TOP a LIMIT sin perder empates?', 'Comprueba tres filas de ejemplo y descarga dos consultas de lectura para PostgreSQL.'],
+    en: ['How do you migrate TOP without losing ties?', 'Run two read-only PostgreSQL examples and compare the IDs returned at the cutoff.'],
+  },
+];
+const entity = {
+  '@type': 'ItemList',
+  name: title,
+  numberOfItems: items.length,
+  itemListElement: items.map((item,i) => ({
+    '@type':'ListItem', position: i+1, url:item.url, name:(en ? item.en : item.es)[0],
+  })),
+};
+---
+<Layout title={title + ' | Luis Enrique Góngora Ek'} description={description} entity={entity}
+  canonical={path} alternate={en ? '/recursos/' : '/en/resources/'} showChrome={false}>
+  <article class="mx-auto max-w-4xl px-6 py-12">
+    <nav class="flex justify-between gap-4 text-accent font-semibold">
+      <a href={en ? '/en/' : '/'}>← Luis Enrique Góngora Ek</a>
+      <a href={en ? '/recursos/' : '/en/resources/'} hreflang={en ? 'es' : 'en'}>{en ? 'Español' : 'English'}</a>
+    </nav>
+    <h1 class="mt-14 text-4xl font-bold tracking-tight">{title}</h1>
+    <p class="my-6 text-muted">{description}</p>
+    <div class="grid gap-5 md:grid-cols-2">
+      {items.map(item => (
+        <section id={item.slug} class="rounded-xl border border-line bg-surface-2 p-6">
+          <p class="font-mono text-accent">{item.name} · {item.lang.toUpperCase()}</p>
+          <h2 class="my-4 text-2xl font-semibold"><a href={item.url} hreflang={item.lang} class="underline">{(en ? item.en : item.es)[0]} ↗</a></h2>
+          <p class="mb-5">{(en ? item.en : item.es)[1]}</p>
+          <a class="text-accent font-semibold" href={casePath(item.slug, en)}>{en ? 'Read and cite this case' : 'Leer y citar este caso'} →</a>
+        </section>
+      ))}
+    </div>
+    <footer class="mt-10 border-t border-line pt-6">
+      <h2 class="text-xl font-semibold">{en ? 'For editors and educators' : 'Para docentes y editores'}</h2>
+      <p class="my-3">{en ? 'Link directly to the tool you used. For a workshop or reading list, download the references as Markdown.' : 'Enlaza la herramienta que utilizaste. Para un taller o una bibliografía, descarga las referencias en Markdown.'}</p>
+      <a class="text-accent underline" href={path + 'links.md'} download>{en ? 'Download links' : 'Descargar enlaces'}</a>
+    </footer>
+  </article>
+</Layout>

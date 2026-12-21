@@ -8,6 +8,10 @@ https://legongoraek.me/
 
 ## Casos y recursos para compartir
 
+[Herramientas y plantillas](https://legongoraek.me/recursos/) · [Resources in English](https://legongoraek.me/en/resources/)
+
+Enlaces para talleres y bibliografías en [español](public/recursos/links.md) e [inglés](public/en/resources/links.md).
+
 Cada caso incluye la autoría, una referencia que puedes copiar y enlaces a ejemplos prácticos.
 
 | Caso | Recurso | English |
