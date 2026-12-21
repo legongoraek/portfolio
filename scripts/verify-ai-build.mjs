@@ -28,3 +28,16 @@ for (const { route, locale, headline, service } of pages) {
     assert.match(html, /href="#stack"/, 'Navigation must reach restored Stack');
   });
 }
+
+test('bilingual case studies offer canonical citations and Spanish project resources', () => {
+  for (const section of ['proyectos', 'en/projects']) {
+    for (const slug of ['probike', 'ponia', 'licitabot', 'query-converter-ai']) {
+      const route = section + '/' + slug + '/';
+      const html = readFileSync(new URL('../dist/' + route + 'index.html', import.meta.url), 'utf8');
+      assert.equal(html.match(/data-case-action="guide"/g)?.length, 2, route);
+      assert.match(html, /id="copy-case"/);
+      const text = html.match(/id="citation"[^>]*>([^<]+)</)?.[1];
+      assert.ok(text?.endsWith('https://legongoraek.me/' + route), route);
+    }
+  }
+});

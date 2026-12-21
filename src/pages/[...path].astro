@@ -15,6 +15,26 @@ const project = projects.find(p => p.title === item.key)!;
 const [headline, question, description, example] = en ? item.en : item.es;
 const home = en ? '/en/' : '/';
 const alternate = casePath(item.slug, !en);
+const guides: Record<string, [string, string, string][]> = {
+  ponia: [
+    ['/diagnostico-ia#tiempo', 'Calcular horas recuperables al mes', 'Estimate hours saved per month'],
+    ['/automatizacion#prueba-cotizacion', 'Seguir una cotización paso a paso', 'Walk through a quote'],
+  ],
+  licitabot: [
+    ['/rubro/ti#perfil', 'Preparar una alerta de licitaciones de TI', 'Set up an IT tender alert'],
+    ['/rubro/salud#perfil', 'Comparar insumos médicos por unidad', 'Compare medical supplies by unit'],
+  ],
+  probike: [
+    ['/cascos/#lista', 'Ficha para cotizar cascos en Mérida', 'Helmet quote checklist for Mérida'],
+    ['/llantas/#lista', 'Comparar el costo de llantas con montaje', 'Compare installed tire prices'],
+  ],
+  'query-converter-ai': [
+    ['/sql-server-converter', 'Probar TOP y LIMIT en modo local', 'Try TOP and LIMIT locally'],
+    ['/query-explainer#ejemplo', 'Revisar un ejemplo de COUNT y valores nulos', 'Explore COUNT and null values'],
+  ],
+};
+const links = guides[item.slug] ?? [];
+const citation = `Góngora Ek, Luis Enrique. ${item.name} — ${headline}. https://legongoraek.me${casePath(item.slug, en)}`;
 const entity = {
   '@type': item.website ? 'WebSite' : 'SoftwareApplication',
   name: item.name,
@@ -25,7 +45,7 @@ const entity = {
 ---
 <Layout title={`${item.name} | ${headline} · Luis Enrique Góngora Ek`} description={description}
   showChrome={false} entity={entity} alternate={alternate}>
-  <article class="mx-auto max-w-3xl px-6 py-12 md:py-20">
+  <article data-project={item.slug} data-lang={en ? "en" : "es"} class="mx-auto max-w-3xl px-6 py-12 md:py-20">
     <nav class="flex justify-between gap-4 text-accent font-semibold">
       <a href={home + '#proyectos'}>← {en ? 'All projects' : 'Todos los proyectos'}</a>
       <a href={alternate} hreflang={en ? 'es' : 'en'}>{en ? 'Español' : 'English'}</a>
@@ -36,12 +56,59 @@ const entity = {
     <h2 class="mt-12 text-2xl font-semibold">{question}</h2>
     <p class="mt-4 text-lg leading-relaxed">{description}</p>
     <p class="mt-4 text-lg leading-relaxed">{example}</p>
+    {links.length > 0 && (
+      <section class="mt-8 rounded-xl bg-surface-2 p-6">
+        <h2 class="text-xl font-semibold">{en ? 'Try the project in Spanish' : 'Prueba el proyecto'}</h2>
+        <ul class="my-4 space-y-3">
+          {links.map(([path, es, english]) => (
+            <li><a class="font-semibold text-accent underline" data-case-action="guide"
+              href={new URL(path, project.link).href}>{en ? english : es} ↗</a></li>
+          ))}
+        </ul>
+        <details>
+          <summary class="cursor-pointer font-semibold">{en ? 'Cite this case study' : 'Citar este caso'}</summary>
+          <p class="my-3 break-words" id="citation">{citation}</p>
+          <button type="button" class="text-accent font-semibold" id="copy-case" hidden>
+            {en ? 'Copy citation' : 'Copiar referencia'}
+          </button>
+          <span role="status" id="copy-status"></span>
+        </details>
+      </section>
+    )}
     <ul class="my-8 flex flex-wrap gap-2">
       {project.technologies.map(tech => <li class="rounded-md bg-surface-2 px-3 py-1 font-mono text-sm">{tech}</li>)}
     </ul>
     <footer class="flex flex-wrap gap-6 border-t border-line pt-6 font-semibold text-accent">
-      {project.link && <a href={project.link}>{en ? 'Visit' : 'Visitar'} {item.name} ↗</a>}
-      <a href={home + '#contacto'}>{en ? 'Contact Luis' : 'Contactar a Luis'}</a>
+      {project.link && <a data-case-action="visit" href={project.link}>{en ? 'Visit' : 'Visitar'} {item.name} ↗</a>}
+      <a data-case-action="contact" href={home + '#contacto'}>{en ? 'Contact Luis' : 'Contactar a Luis'}</a>
     </footer>
   </article>
+  <script>
+    const article = document.querySelector<HTMLElement>('article[data-project]')!;
+    const english = article.dataset.lang === 'en';
+    function record(action: string) {
+      if (location.hostname !== 'legongoraek.me') return;
+      const ga = window as Window & { gtag?: (...args: unknown[]) => void };
+      ga.gtag?.('event', 'case_' + action, {
+        send_to: 'G-Q7V1V88QR9', project_case: article.dataset.project, case_language: article.dataset.lang,
+      });
+    }
+    article.querySelectorAll<HTMLElement>('[data-case-action]').forEach(link => {
+      link.addEventListener('click', () => record(link.dataset.caseAction!));
+    });
+    const button = document.querySelector<HTMLButtonElement>('#copy-case');
+    if (button && navigator.clipboard) {
+      button.hidden = false;
+      button.addEventListener('click', async () => {
+        const status = document.querySelector('#copy-status')!;
+        try {
+          await navigator.clipboard.writeText(document.querySelector('#citation')!.textContent!);
+          status.textContent = english ? 'Copied' : 'Referencia copiada';
+          record('citation_copy');
+        } catch {
+          status.textContent = english ? 'Select the text and copy it manually.' : 'Selecciona el texto y cópialo manualmente.';
+        }
+      });
+    }
+  </script>
 </Layout>

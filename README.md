@@ -6,6 +6,17 @@ Portafolio construido con Astro, Tailwind CSS y deployado en Vercel.
 
 https://legongoraek.me/
 
+## Casos y recursos para compartir
+
+Cada caso incluye la autoría, una referencia que puedes copiar y enlaces a ejemplos prácticos.
+
+| Caso | Recurso | English |
+| --- | --- | --- |
+| [ProBike Mérida](https://legongoraek.me/proyectos/probike/) | Fichas para comparar dos cotizaciones de ciclismo | [Cycling costs](https://legongoraek.me/en/projects/probike/) |
+| [Query Converter AI](https://legongoraek.me/proyectos/query-converter-ai/) | Ejemplo reproducible de TOP y LIMIT con empates | [SQL migration](https://legongoraek.me/en/projects/query-converter-ai/) |
+| [PONIA](https://legongoraek.me/proyectos/ponia/) | Estimación de horas de trabajo incluyendo la revisión humana | [Workflow estimate](https://legongoraek.me/en/projects/ponia/) |
+| [LicitaBot](https://legongoraek.me/proyectos/licitabot/) | Selección de rubro y verificación de convocatorias en la fuente oficial | [Tender alerts](https://legongoraek.me/en/projects/licitabot/) |
+
 ## Características
 
 - **Ultra rápido** - Astro con optimizaciones de rendimiento
