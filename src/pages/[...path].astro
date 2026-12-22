@@ -34,6 +34,10 @@ const guides: Record<string, [string, string, string][]> = {
   ],
 };
 const links = guides[item.slug] ?? [];
+// Search results cut long titles and descriptions; the page body keeps the full text.
+const fullTitle = `${item.name} | ${headline} · Luis Enrique Góngora Ek`;
+const title = fullTitle.length > 75 ? `${item.name} | ${headline}` : fullTitle;
+const metaDescription = description.length > 160 ? description.split(/(?<=\.)\s/)[0] : description;
 const citation = `Góngora Ek, Luis Enrique. ${item.name} — ${headline}. https://legongoraek.me${casePath(item.slug, en)}`;
 const entity = {
   '@type': item.website ? 'WebSite' : 'SoftwareApplication',
@@ -43,7 +47,7 @@ const entity = {
   ...(item.website ? {} : { operatingSystem: 'Web' }),
 };
 ---
-<Layout title={`${item.name} | ${headline} · Luis Enrique Góngora Ek`} description={description}
+<Layout title={title} description={metaDescription}
   showChrome={false} entity={entity} alternate={alternate}>
   <article data-project={item.slug} data-lang={en ? "en" : "es"} class="mx-auto max-w-3xl px-6 py-12 md:py-20">
     <nav class="flex justify-between gap-4 text-accent font-semibold">
