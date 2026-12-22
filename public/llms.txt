@@ -20,7 +20,7 @@
 - WhatsBot: plataforma de conectividad para WhatsApp con bandeja multilínea, automatizaciones, agentes de IA y traspaso a soporte humano. https://whats-bot-sepia.vercel.app/
 - Moments: invitaciones digitales para bodas, XV años y eventos, con RSVP y gestión de invitados. https://moments-bay-omega.vercel.app/
 - LicitaBot: monitoreo y clasificación por sector de convocatorias públicas de ComprasMX. https://licitabot-kohl.vercel.app/
-- PONIA: diagnóstico de IA y automatización para empresas en México. https://ponia-omega.vercel.app/
+- PONIA: diagnóstico de IA y automatización para empresas en México. https://ponia.online/
 - MapUniversity: mapa de beneficios universitarios con búsqueda por ubicación y categoría, y herramientas de administración. https://mapuniversity.vercel.app/
 - Fidelyt: plataforma de fidelización con componentes web, backend y aplicaciones móviles.
 - Query Converter AI: herramienta para convertir, corregir, optimizar y explicar consultas y formatos de datos.
