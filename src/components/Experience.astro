@@ -139,7 +139,7 @@ const items = experiences.map((exp) => (isEn ? { ...exp, ...exp.en } : exp));
             <p class="flex flex-wrap items-center gap-2 lg:justify-end font-mono text-sm text-accent">
               {exp.period}
               {exp.current && (
-                <span class="inline-flex items-center gap-1 rounded-full bg-ok/12 text-ok font-sans text-[0.7rem] font-bold px-2 py-0.5">
+                <span class="inline-flex items-center gap-1 rounded-full bg-ok/12 text-[#047857] dark:text-ok font-sans text-[0.7rem] font-bold px-2 py-0.5">
                   <span class="w-1.5 h-1.5 rounded-full bg-ok"></span>
                   {isEn ? 'Current' : 'Actual'}
                 </span>

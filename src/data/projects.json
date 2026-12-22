@@ -4,7 +4,7 @@
     "description": "Consultoría de IA para negocios en México con un cotizador que prepara un resumen del proyecto en el navegador.",
     "technologies": ["HTML", "CSS", "JavaScript"],
     "impact": ["Diagnóstico de procesos", "Cotización interactiva", "Resumen de la solicitud"],
-    "link": "https://ponia-omega.vercel.app/",
+    "link": "https://ponia.online/",
     "category": "Frontend",
     "icon": "mdi:calculator"
   },

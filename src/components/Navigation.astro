@@ -3,8 +3,8 @@ import { Icon } from 'astro-icon/components';
 
 const en = Astro.currentLocale === 'en';
 const t = en
-  ? { nav: 'Main', home: 'Luis Enrique Góngora Ek, go to top', theme: 'Toggle light or dark theme', openMenu: 'Open menu', closeMenu: 'Close menu', langs: 'Language' }
-  : { nav: 'Principal', home: 'Luis Enrique Góngora Ek, ir al inicio', theme: 'Cambiar tema claro u oscuro', openMenu: 'Abrir menú', closeMenu: 'Cerrar menú', langs: 'Idioma' };
+  ? { nav: 'Main', theme: 'Toggle light or dark theme', openMenu: 'Open menu', closeMenu: 'Close menu', langs: 'Language' }
+  : { nav: 'Principal', theme: 'Cambiar tema claro u oscuro', openMenu: 'Abrir menú', closeMenu: 'Cerrar menú', langs: 'Idioma' };
 
 const navItems = [
   { label: en ? 'About' : 'Sobre mí', href: '#sobre-mi' },
@@ -29,7 +29,7 @@ const currentLang = en ? 'en' : 'es';
   >
     <div class="px-4 lg:px-6">
       <div class="flex items-center justify-between h-16">
-        <a href="#sobre-mi" class="flex items-center gap-3 shrink-0" aria-label={t.home}>
+        <a href="#sobre-mi" class="flex items-center gap-3 shrink-0">
           <span class="grid place-items-center w-9 h-9 rounded-xl bg-accent text-on-accent font-display font-bold text-sm tracking-tight">
             LE
           </span>
@@ -59,7 +59,7 @@ const currentLang = en ? 'en' : 'es';
                 hreflang={lang.code}
                 lang={lang.code}
                 data-lang-link
-                aria-label={lang.name}
+                aria-label={`${lang.label} · ${lang.name}`}
                 aria-current={lang.code === currentLang ? 'page' : undefined}
                 class="grid place-items-center h-full px-2.5 rounded-lg font-mono text-xs font-bold text-muted hover:text-ink transition-colors aria-[current=page]:bg-accent-soft aria-[current=page]:text-accent"
               >
