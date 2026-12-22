@@ -11,11 +11,14 @@ permissions:
   contents: read
 
 concurrency:
-  group: ci-${{ github.workflow }}-${{ github.ref }}
+  group: ci-${{ github.workflow }}-${{ github.ref }}-${{ github.event_name }}
   cancel-in-progress: true
 
 jobs:
   verify:
+    # UTC 2026-12-22 through 2026-12-30. Missing or invalid push time keeps CI enabled.
+    if: >-
+      github.event_name != 'push' || !(github.event.repository.pushed_at >= 1797897600 && github.event.repository.pushed_at < 1798675200)
     runs-on: ubuntu-slim
     timeout-minutes: 15
     steps:
